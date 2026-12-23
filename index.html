@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mi Oficina</title>
+<title>Alma by Essential</title>
 <meta name="theme-color" content="#2a2420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mi Oficina">
+<meta name="apple-mobile-web-app-title" content="Alma">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root { color-scheme: light; }
@@ -24,6 +24,26 @@
   #c { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; touch-action: none; }
   #cargando { position: fixed; inset: 0; display: grid; place-items: center; color: #e9dcc8; font-size: 15px; transition: opacity .6s; pointer-events: none; }
   #cargando.fuera { opacity: 0; }
+  /* ---------- Bienvenida: Alma by Essential ---------- */
+  #bienvenida {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 40%, #1f3d6e 0%, #122544 45%, #0a1426 100%);
+    color: #fff; text-align: center; transition: opacity .9s ease, visibility .9s;
+  }
+  #bienvenida.fuera { opacity: 0; visibility: hidden; pointer-events: none; }
+  .bv-caja { display: flex; flex-direction: column; align-items: center; padding: 24px; }
+  .bv-logo { width: min(26vw, 150px); height: auto; filter: drop-shadow(0 18px 30px rgba(0,0,0,.45)); animation: bvEntra 1s cubic-bezier(.2,.9,.3,1.2) both; }
+  .bv-hola { margin-top: 26px; font-size: clamp(16px, 2.4vw, 22px); letter-spacing: .25em; text-transform: uppercase; color: #a9c4ec; animation: bvSube .8s .35s both; }
+  .bv-alma { font-size: clamp(64px, 13vw, 130px); font-weight: 800; letter-spacing: .12em; line-height: 1; margin-top: 6px;
+    background: linear-gradient(180deg, #ffffff 0%, #b9d1f3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; animation: bvSube .8s .55s both; }
+  .bv-by { margin-top: 12px; font-size: clamp(14px, 2vw, 18px); color: #cfe0f7; animation: bvSube .8s .8s both; }
+  .bv-by b { color: #6fa3ec; letter-spacing: .08em; }
+  .bv-toca { margin-top: 38px; font-size: 13px; color: rgba(255,255,255,.55); animation: bvSube .8s 1.4s both, bvLatido 1.8s 2.2s infinite; }
+  @keyframes bvEntra { from { opacity: 0; transform: scale(.6) rotate(-12deg); } }
+  @keyframes bvSube { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes bvLatido { 50% { opacity: .25; } }
+
+  /* ---------- Intercomunicador ---------- */
 
   /* ---------- Intercomunicador ---------- */
   #interfono {
@@ -164,6 +184,16 @@
 
 <canvas id="c"></canvas>
 <div id="cargando">Preparando tu oficina…</div>
+<div id="bienvenida" role="dialog" aria-label="Bienvenido a Alma">
+  <div class="bv-caja">
+    <svg class="bv-logo" viewBox="40 40 432 432" aria-hidden="true"><polygon points="256,81 407.6,168.5 256,256 104.4,168.5" fill="#2f74d6"/><polygon points="104.4,168.5 256,256 256,431 104.4,343.5" fill="#1c3a6e"/><polygon points="256,256 407.6,168.5 407.6,343.5 256,431" fill="#a0b8dc"/><polygon points="322.7,294.5 256,333 189.3,294.5 189.3,217.5 256,179 322.7,217.5" fill="#fff"/><polygon points="303.1,283.3 256,310.3 208.9,283.3 208.9,228.8 256,201.7 303.1,228.8" fill="#1c3a6e"/><rect x="236.8" y="232.4" width="38.5" height="12.3" fill="#fff"/><rect x="236.8" y="249.9" width="38.5" height="12.3" fill="#fff"/><rect x="236.8" y="267.4" width="38.5" height="12.3" fill="#fff"/></svg>
+    <div class="bv-hola">Bienvenido a</div>
+    <div class="bv-alma">ALMA</div>
+    <div class="bv-by">by <b>ESSENTIAL</b></div>
+    <div class="bv-toca">Toca para entrar</div>
+  </div>
+</div>
+
 
 <aside id="interfono" aria-label="Intercomunicador">
   <div class="if-tit">📟 Intercomunicador <button id="visitasBtn" title="Activar o desactivar las visitas automáticas">🔔 Visitas</button></div>
@@ -191,6 +221,7 @@
 <div id="pista" class="pista">📱 Bodega 3D</div>
 <div id="pista2" class="pista">📋 Órdenes</div>
 <div id="pista3" class="pista">💻 Essential</div>
+<div id="pista4" class="pista">📅 Calendario</div>
 
 <section id="visor" aria-label="Visor">
   <div class="vs-cab">
@@ -252,6 +283,8 @@
   const BODEGA_3D = "https://nre130826-maker.github.io/bodega-peim/";
   // Tabla de registro (portapapeles) del escritorio: órdenes de producción
   const ORDENES = "https://nre130826-maker.github.io/osu-ordenes-produccion/";
+  // Calendario de la pared: calendario comercial
+  const CALENDARIO = "https://nre130826-maker.github.io/osu-calendario-comercial/";
   // Computador del escritorio: plataforma Essential (AppSheet)
   const ESSENTIAL = "https://www.appsheet.com/start/4bed9407-c3b1-49dd-9dc4-788e696ba590?platform=desktop#appName=ESSENTIALOSU-393998205&vss=H4sIAAAAAAAAA6XOsQ7CIBQF0F8xd-YLWI2DMdWh6iIOWF4TYgumULUh_LuvauOsjlxy7rsJV0u3MurqDHlIn9eKBkgkhe1wIQWpMPcudr5REApr3b7Cglw_25Q7hYx8FJOPFCDTd1z-d13AGnLR1pa6sWuU3PF2_D0qDiaDLND2UZ8aeg5mkzNnta_6QGbPU36YEJZucb9oZwpvuLLWTaD8ANIZzxJlAQAA&view=Menu%20OSU";
   // ==========================================================
@@ -268,6 +301,14 @@
 
   /* ================= Interfaz (funciona aunque falle el 3D) ================= */
   let escena3D = null; // se rellena cuando carga el 3D
+
+  /* ---------- Bienvenida ---------- */
+  let bvListo = false, bvTiempo = false;
+  const cerrarBienvenida = () => { $("bienvenida").classList.add("fuera"); if (typeof inactivo !== "undefined") inactivo = 0; };
+  const quizaCerrarBienvenida = () => { if (bvListo && bvTiempo) cerrarBienvenida(); };
+  $("bienvenida").addEventListener("click", cerrarBienvenida);
+  setTimeout(() => { bvTiempo = true; quizaCerrarBienvenida(); }, 3500);
+  setTimeout(cerrarBienvenida, 12000); // por si el 3D tarda mucho
 
   ASISTENTES.forEach(a => {
     const b = document.createElement("button");
@@ -356,6 +397,7 @@
     ordenes: { titulo: "📋 Órdenes de producción", url: ORDENES, vivo: false, linea: "ORDENES" },
     // aparte: true → se abre en su propia ventana (AppSheet no deja mostrarse dentro de otra página)
     essential: { titulo: "💻 Essential", url: ESSENTIAL, vivo: false, linea: "ESSENTIAL", aparte: true },
+    calendario: { titulo: "📅 Calendario comercial", url: CALENDARIO, vivo: false, linea: "CALENDARIO" },
   };
   let visorAbierto = false;
   function abrirAparte(cual) {
@@ -534,7 +576,7 @@
     iniciar3D();
   } catch (e) {
     console.warn("Sin 3D:", e);
-    $("cargando").textContent = "";
+    $("cargando").textContent = ""; bvListo = true; quizaCerrarBienvenida();
   }
 
   function iniciar3D() {
@@ -702,9 +744,9 @@
       g.globalAlpha = .9; g.font = `bold ${Math.round(w * .05)}px system-ui, sans-serif`; g.fillText(lema, w / 2, h * .9); g.globalAlpha = 1;
     });
     const CARTELES = [
-      { pos: [-1.6, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#2f74d6", "#1c3a6e", "#a0b8dc", "#5b8fd0"], "Producción y pedidos en un solo lugar") },
-      { pos: [-.85, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#40a874", "#1b4332", "#b7e4c7", "#2d7a55"], "Órdenes al día, sin papeles") },
-      { pos: [-.1, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#f08a3c", "#b24a1e", "#f7cfae", "#e9a066"], "Tu ERP de producción") },
+      { pos: [-1.43, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#2f74d6", "#1c3a6e", "#a0b8dc", "#5b8fd0"], "Producción y pedidos en un solo lugar") },
+      { pos: [-.7, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#40a874", "#1b4332", "#b7e4c7", "#2d7a55"], "Órdenes al día, sin papeles") },
+      { pos: [.05, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#f08a3c", "#b24a1e", "#f7cfae", "#e9a066"], "Tu ERP de producción") },
       { pos: [-2.995, 1.6, -3.05], rot: Math.PI / 2, w: .55, h: .74, tex: cartel(400, 538, ["#4f8f9c", "#24414f", "#c3dde0", "#7fb0b8"], "Del pedido a la entrega") },
     ];
     CARTELES.forEach(({ pos, rot, w, h, tex }) => {
@@ -713,6 +755,38 @@
       malla(new THREE.PlaneGeometry(w + .07, h + .07), mat("#fbfaf6", .9), [0, 0, -.003], cuadro, { sombra: false });
       malla(new THREE.PlaneGeometry(w, h), mat("#e2e2e2", .85, { map: tex, envMapIntensity: .3 }), [0, 0, 0], cuadro, { sombra: false });
     });
+
+    // Calendario comercial en la pared (muestra el mes actual)
+    const pintarCalendario = (g, w, h) => {
+      const hoy = new Date(), anio = hoy.getFullYear(), mes = hoy.getMonth();
+      const MESES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
+      g.fillStyle = "#fdfcf9"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#1f3d6e"; g.fillRect(0, 0, w, h * .26);
+      g.textAlign = "center"; g.fillStyle = "#fff";
+      g.font = `800 ${Math.round(w * .085)}px system-ui, sans-serif`; g.fillText("CALENDARIO", w / 2, h * .1);
+      g.fillText("COMERCIAL", w / 2, h * .19);
+      g.fillStyle = "#e5484d"; g.font = `bold ${Math.round(w * .06)}px system-ui, sans-serif`; g.fillText(`${MESES[mes]} ${anio}`, w / 2, h * .32);
+      const dias = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"], x0 = w * .07, cw = (w * .86) / 7, y0 = h * .39, ch = h * .085;
+      g.font = `bold ${Math.round(w * .036)}px system-ui, sans-serif`;
+      dias.forEach((d, i) => { g.fillStyle = i === 6 ? "#e5484d" : "#3a4150"; g.fillText(d, x0 + cw * (i + .5), y0); });
+      const primero = (new Date(anio, mes, 1).getDay() + 6) % 7, total = new Date(anio, mes + 1, 0).getDate();
+      g.font = `${Math.round(w * .045)}px system-ui, sans-serif`;
+      for (let d = 1; d <= total; d++) {
+        const k = primero + d - 1, col = k % 7, fila = Math.floor(k / 7), cx = x0 + cw * (col + .5), cy = y0 + ch * (fila + .75);
+        g.strokeStyle = "#d9dde5"; g.lineWidth = 1.5; g.strokeRect(x0 + cw * col + 2, cy - ch * .62, cw - 4, ch - 4);
+        if (d === hoy.getDate()) { g.fillStyle = "#e9c46a"; g.fillRect(x0 + cw * col + 3, cy - ch * .6, cw - 6, ch - 6); }
+        g.fillStyle = col === 6 ? "#e5484d" : "#222"; g.fillText(String(d), cx, cy);
+      }
+      g.fillStyle = "#2f74d6"; g.font = `bold ${Math.round(w * .042)}px system-ui, sans-serif`; g.fillText("Toca para abrir", w / 2, h * .97);
+    };
+    const calendario = new THREE.Group(); calendario.position.set(-2.1, 1.8, -4.165); calendario.scale.setScalar(1.08); scene.add(calendario);
+    malla(caja(.5, .62, .012, .004), mat("#c9c3b8", .8), [0, 0, -.004], calendario);
+    malla(new THREE.PlaneGeometry(.48, .6), mat("#fff", .7, { map: textura(400, 500, pintarCalendario), envMapIntensity: .3 }), [0, -.005, .0035], calendario, { sombra: false });
+    const espiral = mat("#8a8f99", .3, { metalness: .8 });
+    for (let i = 0; i < 14; i++) malla(new THREE.TorusGeometry(.009, .0022, 6, 12), espiral, [-.2 + i * .0308, .3, .006], calendario, { sombra: false });
+    malla(esfera(.008, 10, 8), espiral, [0, .36, .002], calendario, { sombra: false });
+    cilindroEntre([0, .36, 0], [-.06, .3, .004], .0015, espiral, calendario);
+    cilindroEntre([0, .36, 0], [.06, .3, .004], .0015, espiral, calendario);
 
     // Reloj
     const relojG = new THREE.Group(); relojG.position.set(-.35, 2.2, -4.17); scene.add(relojG);
@@ -785,6 +859,25 @@
     malla(new THREE.CylinderGeometry(.045, .04, .1, 24), mat("#f4f1ea", .3), [0, .05, 0], taza);
     malla(new THREE.CylinderGeometry(.04, .04, .005, 24), mat("#4a2c18", .2), [0, .095, 0], taza);
     malla(new THREE.TorusGeometry(.028, .008, 8, 16, Math.PI), mat("#f4f1ea", .3), [.045, .05, 0], taza, { rot: [0, 0, -Math.PI / 2] });
+    // Placa de escritorio: ALMA by Essential
+    const pintarPlaca = (g, w, h) => {
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#1f3d6e"); gr.addColorStop(1, "#0f2140");
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.strokeStyle = "#c9a54a"; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20);
+      logoEssential(g, h * .55, h / 2, h * .3, ["#2f74d6", "#1c3a6e", "#a0b8dc"]);
+      g.textAlign = "center"; g.fillStyle = "#f3e2b0";
+      g.font = `800 ${Math.round(h * .5)}px system-ui, sans-serif`; g.fillText("ALMA", w * .56, h * .58);
+      g.fillStyle = "#b9d1f3"; g.font = `${Math.round(h * .15)}px system-ui, sans-serif`; g.fillText("by ESSENTIAL", w * .56, h * .82);
+    };
+    const placa = new THREE.Group(); placa.position.set(.22, .79, .47); placa.rotation.y = -.14; placa.scale.setScalar(.85); scene.add(placa);
+    const inclinacion = .32, altoPlaca = .085, anchoPlaca = .34;
+    malla(caja(anchoPlaca + .02, .012, .07, .004), mat("#c9a54a", .3, { metalness: .8 }), [0, .006, 0], placa);
+    const cara = new THREE.Group(); cara.position.set(0, .012, .02); cara.rotation.x = -inclinacion; placa.add(cara);
+    malla(caja(anchoPlaca, altoPlaca, .012, .004), mat("#13284a", .4), [0, altoPlaca / 2, -.006], cara);
+    malla(new THREE.PlaneGeometry(anchoPlaca - .006, altoPlaca - .006), mat("#fff", .5, { map: textura(512, 128, pintarPlaca), envMapIntensity: .3 }), [0, altoPlaca / 2, .0005], cara, { sombra: false });
+    const trasera = new THREE.Group(); trasera.position.set(0, .012, -.03); trasera.rotation.x = inclinacion; placa.add(trasera);
+    malla(caja(anchoPlaca, altoPlaca, .01, .004), mat("#13284a", .4), [0, altoPlaca / 2, 0], trasera);
+
     // Papeles y libreta
     malla(caja(.3, .006, .4, .002), mat("#fbfaf7", .9), [.72, .793, .52], scene, { rot: [0, .25, 0] });
     malla(caja(.28, .006, .38, .002), mat("#f1efe9", .9), [.75, .799, .54], scene, { rot: [0, .1, 0] });
@@ -883,6 +976,7 @@
       bodega:  { obj: tablet, vista: new THREE.Vector3(.32, 1.12, .64), mira: new THREE.Vector3(.28, .86, .16) },
       ordenes: { obj: tabla, vista: new THREE.Vector3(-.51, 1.3, .66), mira: new THREE.Vector3(-.54, .79, .3) },
       essential: { obj: portatil, vista: new THREE.Vector3(-.13, 1.0, .78), mira: new THREE.Vector3(-.13, .9, .2) },
+      calendario: { obj: calendario, vista: new THREE.Vector3(-2.0, 1.8, -3.15), mira: new THREE.Vector3(-2.1, 1.8, -4.165) },
     };
 
     // Tocar la tablet
@@ -1166,7 +1260,7 @@
       if (!(visorAbierto && zoom > .97)) renderer.render(scene, camera);
 
       // Pista sobre la tablet
-      [["pista", .28, .99, .2], ["pista2", -.54, .86, .34], ["pista3", -.13, 1.06, .2]].forEach(([id, x, y, z]) => {
+      [["pista", .28, .99, .2], ["pista2", -.54, .86, .34], ["pista3", -.13, 1.06, .2], ["pista4", -2.1, 2.25, -4.165]].forEach(([id, x, y, z]) => {
         const pista = $(id);
         if (estado === "libre" && !visorAbierto && zoom < .05) {
           tmp.set(x, y, z).project(camera);
@@ -1199,7 +1293,7 @@
       requestAnimationFrame(cuadro);
     }
     requestAnimationFrame(cuadro);
-    $("cargando").classList.add("fuera");
+    $("cargando").classList.add("fuera"); bvListo = true; quizaCerrarBienvenida();
     escena3D = api;
   }
 </script>
